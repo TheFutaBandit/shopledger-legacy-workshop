@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">ShopLedger architecture and order placement flow</title>
+  <desc id="desc">The browser calls an Express app and route modules. Order creation flows through inventory, coupon, pricing, ledger and order logic, then persists to the JSON database.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker>
+    <style>
+      text{font-family:Inter,system-ui,sans-serif;fill:#172033}.title{font-size:30px;font-weight:700}.label{font-size:17px;font-weight:700}.small{font-size:14px;fill:#475569}.box{fill:#fff;stroke:#94a3b8;stroke-width:2;rx:14}.ui{fill:#f5f3ff}.route{fill:#eff6ff}.logic{fill:#f0fdf4}.data{fill:#fff7ed}.arrow{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1440" height="900" fill="#f8fafc"/>
+  <text x="48" y="52" class="title">ShopLedger · application architecture</text>
+  <text x="48" y="80" class="small">Express · browser POS and reports · JSON-file persistence</text>
+  <rect x="48" y="120" width="290" height="210" class="box ui"/>
+  <text x="72" y="158" class="label">Browser UI · public/</text>
+  <text x="72" y="194" class="small">index.html · js/app.js</text>
+  <text x="72" y="222" class="small">POS · orders · Khata</text>
+  <text x="72" y="250" class="small">inventory · dashboard · GST audit</text>
+  <text x="72" y="292" class="small">XHR requests to /api/*</text>
+  <rect x="414" y="120" width="400" height="100" class="box"/>
+  <text x="438" y="158" class="label">server.js · Express app</text>
+  <text x="438" y="190" class="small">JSON parsing · static UI · route mounting</text>
+  <rect x="890" y="108" width="500" height="260" class="box route"/>
+  <text x="916" y="146" class="label">routes/ · HTTP boundary</text>
+  <text x="916" y="184" class="small">orders.js · create, list, get, cancel</text>
+  <text x="916" y="214" class="small">products.js · catalog and coupons</text>
+  <text x="916" y="244" class="small">customers.js · Khata and settlements</text>
+  <text x="916" y="274" class="small">reports.js · dashboard, GST, pricing preview</text>
+  <path d="M338 222H414" class="arrow"/><path d="M814 170H890" class="arrow"/>
+  <text x="420" y="300" class="label">Order placement · POST /api/orders</text>
+  <rect x="48" y="360" width="238" height="104" class="box logic"/>
+  <text x="68" y="400" class="label">1 · Resolve</text><text x="68" y="432" class="small">products and quantities</text>
+  <rect x="330" y="360" width="238" height="104" class="box logic"/>
+  <text x="350" y="400" class="label">2 · Validate</text><text x="350" y="432" class="small">sellable stock and coupon</text>
+  <rect x="612" y="360" width="238" height="104" class="box logic"/>
+  <text x="632" y="400" class="label">3 · Calculate</text><text x="632" y="432" class="small">pricing · discount · GST</text>
+  <rect x="894" y="360" width="238" height="104" class="box logic"/>
+  <text x="914" y="400" class="label">4 · Khata</text><text x="914" y="432" class="small">credit check when used</text>
+  <rect x="1176" y="360" width="214" height="104" class="box data"/>
+  <text x="1196" y="400" class="label">5 · Commit</text><text x="1196" y="432" class="small">order · stock · audit</text>
+  <path d="M286 412H330M568 412H612M850 412H894M1132 412H1176" class="arrow"/>
+  <rect x="48" y="548" width="430" height="220" class="box"/>
+  <text x="72" y="588" class="label">lib/ · business modules</text>
+  <text x="72" y="626" class="small">orders.js · inventory.js · pricing.js</text>
+  <text x="72" y="656" class="small">coupons.js · tax.js · invoice.js</text>
+  <text x="72" y="686" class="small">ledger.js · reports.js · dates.js</text>
+  <text x="72" y="716" class="small">store.js · JSON read/write and audit</text>
+  <rect x="558" y="548" width="350" height="220" class="box data"/>
+  <text x="582" y="588" class="label">data/db.json</text>
+  <text x="582" y="626" class="small">products · orders · customers</text>
+  <text x="582" y="656" class="small">settlements · audit log</text>
+  <text x="582" y="716" class="small">Read and written by lib/store.js</text>
+  <rect x="988" y="548" width="402" height="220" class="box ui"/>
+  <text x="1012" y="588" class="label">Invoice and reports</text>
+  <text x="1012" y="626" class="small">GET /orders/:id/invoice</text>
+  <text x="1012" y="656" class="small">Printable HTML · GST reconciliation</text>
+  <text x="1012" y="716" class="small">Use saved order line items</text>
+  <path d="M1283 464V510H773V548M478 658H558M908 658H988" class="arrow"/>
+</svg>
